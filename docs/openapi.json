@@ -1,0 +1,154 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/users": {
+      "post": {
+        "description": "Cria um novo usuário no sistema. O e-mail será normalizado para lowercase e a senha deve ter no mínimo 8 caracteres.",
+        "operationId": "registerUser",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterUserRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Usuário criado com sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegisterUserResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Dados inválidos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpErrorResponseDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "E-mail já cadastrado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpErrorResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Registrar novo usuário",
+        "tags": [
+          "Users"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "NestJS Boilerplate API",
+    "description": "# Bem-vindo à Documentação da API\n\nEsta é a documentação interativa completa da API do NestJS Boilerplate. Você pode explorar todos os endpoints disponíveis, testar requisições diretamente no navegador e visualizar exemplos de requisições e respostas.\n\n## 🎯 Visão Geral\n\nA API é construída seguindo os princípios de **Clean Architecture** e **SOLID**, garantindo código modular, testável e manutenível. A documentação é gerada automaticamente a partir do código TypeScript usando decorators do NestJS Swagger.\n\n### Características Principais\n\n- ✅ **Documentação Automática**: Gerada a partir do código TypeScript\n- ✅ **Sempre Sincronizada**: Reflete automaticamente as mudanças na API\n- ✅ **OpenAPI 3.0**: Padrão da indústria para descrição de APIs REST\n- ✅ **Autenticação Bearer JWT**: Suporte completo para autenticação segura\n- ✅ **Exemplos Inclusos**: Cada endpoint inclui exemplos de requisição e resposta\n- ✅ **Testável**: Execute requisições diretamente no navegador\n\n---\n\n## 📖 Como Usar esta Documentação\n\n### Navegação\n\n1. **Explore os Endpoints**: Use o menu lateral para navegar entre diferentes módulos da API (Users, Auth, etc.)\n2. **Expandir Detalhes**: Clique em qualquer endpoint para ver detalhes completos\n3. **Testar Endpoints**: Use o botão **\"Try it out\"** para executar requisições diretamente\n4. **Ver Schemas**: Role para baixo para ver a estrutura completa dos DTOs de requisição e resposta\n\n### Executando Requisições\n\n1. Clique no endpoint desejado para expandir\n2. Clique em **\"Try it out\"** no topo da seção\n3. Preencha os parâmetros necessários:\n   - Para **GET**: Preencha parâmetros de query ou path\n   - Para **POST/PUT/PATCH**: Preencha o body com JSON\n4. Clique em **\"Execute\"** para enviar a requisição\n5. Visualize a resposta no painel inferior\n\n---\n\n## 🔐 Autenticação\n\nA API utiliza autenticação **Bearer Token (JWT)** para proteger endpoints que requerem autenticação.\n\n### Como Obter um Token\n\n1. Use o endpoint **POST /auth/login** para fazer login\n2. Preencha as credenciais no body da requisição:\n   ```json\n   {\n     \"email\": \"seu@email.com\",\n     \"password\": \"suaSenha\"\n   }\n   ```\n3. Execute a requisição e copie o `accessToken` da resposta\n\n### Autorizar no Swagger UI\n\n1. Clique no botão **\"Authorize\"** no topo da página (ícone de cadeado 🔒)\n2. No campo `Value`, insira seu token JWT:\n   - Formato: `Bearer seu-token-aqui`\n   - Ou apenas: `seu-token-aqui` (o \"Bearer\" é adicionado automaticamente)\n3. Clique em **\"Authorize\"** e depois em **\"Close\"**\n4. Agora todas as requisições protegidas incluirão automaticamente o header de autenticação\n\n### Validade do Token\n\n- O token JWT possui tempo de expiração configurável (padrão: 1 dia)\n- Após expirar, use o endpoint **POST /auth/refresh** para obter um novo token\n- Endpoints protegidos são marcados com ícone de cadeado (🔒)\n\n---\n\n## 📋 Estrutura da API\n\nA API é organizada em módulos que refletem diferentes domínios do sistema:\n\n### Organização por Módulos\n\n| Módulo | Tag | Descrição |\n|--------|-----|-----------|\n| **Users** | `Users` | Gerenciamento de usuários (registro, busca, etc.) |\n| **Auth** | `Auth` | Autenticação e autorização (login, refresh token) |\n\n### Convenções\n\n- **Nomenclatura**: Endpoints seguem padrão RESTful (`GET /users`, `POST /users`, etc.)\n- **Códigos de Status**: Sempre use os códigos HTTP apropriados\n- **Responses Padronizadas**: Sucesso usa DTO específico, erros usam `HttpErrorResponseDto`\n- **Validação**: Todos os DTOs são validados automaticamente usando `class-validator`\n\n---\n\n## 🛠 Recursos e Ferramentas\n\n### OpenAPI Specification\n\nA especificação completa OpenAPI 3.0 está disponível em:\n- **Arquivo**: `docs/openapi.json`\n- **Uso**: Geração de SDKs, validação de contratos, mock servers\n\n### Postman Collection\n\nUma collection completa do Postman está disponível em:\n- **Arquivo**: `postman/boilerplate.collection.json`\n- **Como usar**: Importe no Postman para testes manuais e automação\n\n### Geração de SDKs\n\nO boilerplate suporta geração automática de SDKs tipados:\n- **Comando**: `pnpm run sdk:all`\n- **Output**: `sdk/generated/`\n- **Framework**: TanStack Query hooks para React\n\n### Gerando/Atualizando a Documentação\n\nPara regenerar a documentação após mudanças:\n```bash\n# Gerar OpenAPI\npnpm run docs:openapi\n\n# Gerar Postman Collection\npnpm run docs:postman\n\n# Sincronizar tudo\npnpm run docs:sync\n```\n\n---\n\n## 💡 Exemplos Rápidos\n\n### Exemplo 1: Registrar um Novo Usuário\n\n**Endpoint**: `POST /users`\n\n**Request Body**:\n```json\n{\n  \"email\": \"novo.usuario@example.com\",\n  \"password\": \"SenhaSegura123\",\n  \"name\": \"Novo Usuário\"\n}\n```\n\n**Response** (201 Created):\n```json\n{\n  \"id\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"email\": \"novo.usuario@example.com\",\n  \"name\": \"Novo Usuário\",\n  \"createdAt\": \"2024-01-15T10:30:00.000Z\"\n}\n```\n\n### Exemplo 2: Fluxo Completo de Autenticação\n\n1. **Registrar Usuário**: `POST /users` (veja exemplo acima)\n2. **Fazer Login**: `POST /auth/login`\n   ```json\n   {\n     \"email\": \"novo.usuario@example.com\",\n     \"password\": \"SenhaSegura123\"\n   }\n   ```\n3. **Usar Token**: Inclua `Authorization: Bearer <token>` em requisições protegidas\n\n---\n\n## 📊 Códigos de Status HTTP\n\nA API utiliza os seguintes códigos de status HTTP:\n\n| Código | Status | Descrição | Quando Usar |\n|--------|--------|-----------|-------------|\n| `200` | OK | Requisição bem-sucedida | GET, PUT, PATCH bem-sucedidos |\n| `201` | Created | Recurso criado com sucesso | POST que cria novo recurso |\n| `400` | Bad Request | Dados inválidos | Validação falhou, formato inválido |\n| `401` | Unauthorized | Não autenticado | Token ausente ou inválido |\n| `403` | Forbidden | Sem permissão | Token válido mas sem permissão |\n| `404` | Not Found | Recurso não encontrado | ID inexistente, rota inválida |\n| `409` | Conflict | Conflito | Recurso já existe (ex: email duplicado) |\n| `422` | Unprocessable Entity | Entidade não processável | Lógica de negócio inválida |\n| `500` | Internal Server Error | Erro interno | Erro não tratado no servidor |\n\n### Formato de Resposta de Erro\n\nTodos os erros seguem o padrão `HttpErrorResponseDto`:\n```json\n{\n  \"statusCode\": 400,\n  \"message\": \"Dados inválidos\",\n  \"code\": \"VALIDATION_ERROR\",\n  \"timestamp\": \"2024-01-15T10:30:00.000Z\"\n}\n```\n\n---\n\n## 🆘 Suporte e Recursos\n\n### Documentação Adicional\n\n- **README Principal**: Consulte `README.md` na raiz do projeto\n- **Template de Features**: `docs/feature-development-template.md`\n- **Documentação Técnica**: `docs/README.md`\n\n### Reportar Problemas\n\n- **Issues**: Abra uma issue no repositório do projeto\n- **Documentação Desatualizada**: Execute `pnpm run docs:sync` e commit as mudanças\n\n### Links Úteis\n\n- [NestJS Documentation](https://docs.nestjs.com/)\n- [OpenAPI Specification](https://swagger.io/specification/)\n- [Swagger UI Documentation](https://swagger.io/tools/swagger-ui/)\n- [Postman Documentation](https://learning.postman.com/docs/)\n\n---\n\n## 📝 Notas Importantes\n\n- **Ambiente**: Esta documentação reflete o ambiente atual da aplicação\n- **Versão da API**: 1.0\n- **Base URL**: Configurável via variável de ambiente `PORT` (padrão: `http://localhost:3000`)\n- **Content-Type**: A API aceita e retorna `application/json`\n\n---\n\n> 💡 **Dica**: Use o botão **\"Authorize\"** antes de testar endpoints protegidos. O token será incluído automaticamente em todas as requisições subsequentes.",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "RegisterUserRequestDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@example.com"
+          },
+          "password": {
+            "type": "string",
+            "example": "Senha@123",
+            "minLength": 8
+          },
+          "name": {
+            "type": "string",
+            "example": "John Doe"
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "name"
+        ]
+      },
+      "RegisterUserResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "email": {
+            "type": "string",
+            "example": "user@example.com"
+          },
+          "name": {
+            "type": "string",
+            "example": "John Doe"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2024-01-01T00:00:00.000Z"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "name",
+          "createdAt"
+        ]
+      },
+      "HttpErrorResponseDto": {
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "number",
+            "example": 400
+          },
+          "message": {
+            "type": "object",
+            "example": "Dados inválidos"
+          },
+          "code": {
+            "type": "string",
+            "example": "EMAIL_ALREADY_EXISTS"
+          },
+          "timestamp": {
+            "type": "string",
+            "example": "2026-01-16T00:00:00.000Z"
+          }
+        },
+        "required": [
+          "statusCode",
+          "message",
+          "timestamp"
+        ]
+      }
+    }
+  }
+}
